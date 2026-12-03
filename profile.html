@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - VoyageAI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/auth.js"></script>
+</head>
+<body>
+    <header class="app-header">
+        <a href="dashboard.html" class="logo-container">
+            <span class="logo-icon">✈️</span>
+            <span class="logo-text">VoyageAI</span>
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="chat.html">AI Chat</a></li>
+                <li><a href="search.html">Search</a></li>
+                <li><a href="weather.html">Weather</a></li>
+                <li><a href="budget.html">Budget</a></li>
+                <li><a href="saved-trips.html">Saved Trips</a></li>
+                <li><a href="favorites.html">Favorites</a></li>
+                <li><a href="profile.html" class="active">Profile</a></li>
+            </ul>
+        </nav>
+        <div class="nav-controls">
+            <button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle Theme">
+                <span class="moon-icon">🌙</span>
+                <span class="sun-icon">☀️</span>
+            </button>
+            <button id="logout-btn" class="btn btn-outline btn-sm">Logout</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="profile-card" style="animation: fadeIn 0.4s ease;">
+            <div class="profile-avatar" id="profile-initials">TR</div>
+            <h2 style="text-align: center; margin-bottom: 2rem;" id="profile-title">User Profile</h2>
+
+            <div id="alert-box" class="alert alert-success"></div>
+
+            <form id="profile-form">
+                <div class="form-group">
+                    <label for="profile-email" class="form-label">Email Address (Read-only)</label>
+                    <input type="email" id="profile-email" class="form-control" readonly style="background-color: var(--border-color); cursor: not-allowed; opacity: 0.8;">
+                </div>
+                <div class="form-group">
+                    <label for="profile-name" class="form-label">Full Name</label>
+                    <input type="text" id="profile-name" class="form-control" required placeholder="e.g. John Doe">
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" style="margin-top: 1.5rem;">Save Changes</button>
+            </form>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 VoyageAI Travel Companion. All rights reserved.</p>
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const user = auth.getCurrentUser();
+            if (!user) return;
+
+            const nameInput = document.getElementById('profile-name');
+            const emailInput = document.getElementById('profile-email');
+            const initialsDiv = document.getElementById('profile-initials');
+            const profileTitle = document.getElementById('profile-title');
+
+            // Populate form
+            nameInput.value = user.name;
+            emailInput.value = user.email;
+            
+            // Set avatar initials
+            updateAvatar(user.name);
+
+            // Handle Logout
+            document.getElementById('logout-btn').addEventListener('click', () => {
+                auth.logout();
+            });
+
+            // Handle Submit Form
+            document.getElementById('profile-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const newName = nameInput.value.trim();
+                const alertBox = document.getElementById('alert-box');
+
+                if (!newName) {
+                    alertBox.className = "alert alert-danger";
+                    alertBox.textContent = "Name cannot be empty.";
+                    alertBox.style.display = "block";
+                    return;
+                }
+
+                // Update users list in localStorage
+                const users = JSON.parse(localStorage.getItem('voyageai_users') || '[]');
+                const updatedUsers = users.map(u => {
+                    if (u.email.toLowerCase() === user.email.toLowerCase()) {
+                        return { ...u, name: newName };
+                    }
+                    return u;
+                });
+                localStorage.setItem('voyageai_users', JSON.stringify(updatedUsers));
+
+                // Update session
+                const updatedSession = { ...user, name: newName };
+                localStorage.setItem('voyageai_session', JSON.stringify(updatedSession));
+
+                // Update interface
+                updateAvatar(newName);
+                
+                alertBox.className = "alert alert-success";
+                alertBox.textContent = "Profile updated successfully!";
+                alertBox.style.display = "block";
+
+                setTimeout(() => {
+                    alertBox.style.display = "none";
+                }, 3000);
+            });
+
+            function updateAvatar(name) {
+                profileTitle.textContent = name;
+                const parts = name.split(/\s+/);
+                let initials = "";
+                if (parts.length > 0 && parts[0]) initials += parts[0][0].toUpperCase();
+                if (parts.length > 1 && parts[1]) initials += parts[1][0].toUpperCase();
+                initialsDiv.textContent = initials || "TR";
+            }
+        });
+    </script>
+</body>
+</html>

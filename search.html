@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destination Search - VoyageAI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+</head>
+<body>
+    <header class="app-header">
+        <a href="dashboard.html" class="logo-container">
+            <span class="logo-icon">✈️</span>
+            <span class="logo-text">VoyageAI</span>
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="chat.html">AI Chat</a></li>
+                <li><a href="search.html" class="active">Search</a></li>
+                <li><a href="weather.html">Weather</a></li>
+                <li><a href="budget.html">Budget</a></li>
+                <li><a href="saved-trips.html">Saved Trips</a></li>
+                <li><a href="favorites.html">Favorites</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+        </nav>
+        <div class="nav-controls">
+            <button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle Theme">
+                <span class="moon-icon">🌙</span>
+                <span class="sun-icon">☀️</span>
+            </button>
+            <button id="logout-btn" class="btn btn-outline btn-sm">Logout</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="search-layout">
+            <div class="search-card-container">
+                <div class="info-card">
+                    <h2 style="margin-bottom: 1rem;">Search Destinations</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.95rem;">Enter a country or major city to discover essential details and history.</p>
+                    <div style="display: flex; gap: 0.8rem;">
+                        <input type="text" id="search-input" class="form-control" placeholder="e.g. France, Japan, UK..." style="flex: 1;">
+                        <button id="search-btn" class="btn btn-primary">Search</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="search-results">
+                <!-- Results rendered here by search.js -->
+                <div class="no-items-state">
+                    <div class="no-items-icon">🔍</div>
+                    <h3>No Search Results</h3>
+                    <p>Enter a query in the search panel to fetch real-time geographic data.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 VoyageAI Travel Companion. All rights reserved.</p>
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script src="js/search.js"></script>
+    <script>
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            auth.logout();
+        });
+    </script>
+</body>
+</html>

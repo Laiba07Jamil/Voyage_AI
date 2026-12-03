@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favorites - VoyageAI</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/auth.js"></script>
+</head>
+<body>
+    <header class="app-header">
+        <a href="dashboard.html" class="logo-container">
+            <span class="logo-icon">✈️</span>
+            <span class="logo-text">VoyageAI</span>
+        </a>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="chat.html">AI Chat</a></li>
+                <li><a href="search.html">Search</a></li>
+                <li><a href="weather.html">Weather</a></li>
+                <li><a href="budget.html">Budget</a></li>
+                <li><a href="saved-trips.html">Saved Trips</a></li>
+                <li><a href="favorites.html" class="active">Favorites</a></li>
+                <li><a href="profile.html">Profile</a></li>
+            </ul>
+        </nav>
+        <div class="nav-controls">
+            <button id="theme-toggle-btn" class="theme-btn" aria-label="Toggle Theme">
+                <span class="moon-icon">🌙</span>
+                <span class="sun-icon">☀️</span>
+            </button>
+            <button id="logout-btn" class="btn btn-outline btn-sm">Logout</button>
+        </div>
+    </header>
+
+    <main class="container">
+        <h1 style="margin-bottom: 0.5rem;">Your Favorite Destinations</h1>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">Revisit details of destinations you bookmarked.</p>
+
+        <div id="favorites-list" class="cards-list">
+            <!-- Rendered by trips.js -->
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <p>&copy; 2026 VoyageAI Travel Companion. All rights reserved.</p>
+    </footer>
+
+    <script src="js/theme.js"></script>
+    <script src="js/trips.js"></script>
+    <script>
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            auth.logout();
+        });
+    </script>
+</body>
+</html>
